@@ -1,0 +1,80 @@
+When hashing, you can configure a lot of options by passing those as the second parameter of the `hash` function. For example, if you wish to use the Argon2d variant, with 2 ** 16 KB (64 MB) of memory and resulting in a 50 character hash, you would use:
+
+```js
+const hash = await argon2.hash(password, {
+    type: argon2.argon2d,
+    memoryCost: 2 ** 16,
+    hashLength: 50,
+}
+```
+
+Here are the options you can supply and their meaning:
+
+`hashLength`
+------------
+The hash length is the length of the hash function output in bytes. Note that the resulting hash is encoded with Base 64, so the digest will be ~1/3 longer.
+
+The default value is **32**, which produces raw hashes of 32 bytes or digests of 43 characters.
+
+```js
+> await argon2.hash('password')
+'$argon2i$v=19$m=4096,t=3,p=1$SX5sc9gOkbvc4wum7EDYRg$3ZlnlCa8+Si4tqbHAnRqMFvWu3QfH4zysPGX7buE0mI'
+
+> await argon2.hash('password', {hashLength: 40})
+'$argon2i$v=19$m=4096,t=3,p=1$71SW0DoQwt6oBJza41+J5A$7mf4z59jvSsL3vl31B/ejqHTTNh6Xg9dW7waXzwV/DV05e6JTiuTlg'
+```
+
+`timeCost`
+----------
+The time cost is the amount of passes (iterations) used by the hash function. It increases hash strength at the cost of time required to compute.
+
+The default value is **3**.
+
+`memoryCost`
+------------
+The amount of memory to be used by the hash function, in KB. Every thread will have a memory pool of this size. Note that large values for highly concurrent usage will cause starvation and thrashing if your system memory gets full.
+
+The default value is **4096**.
+
+`parallelism`
+-------------
+The amount of threads to compute the hash on. Each thread has a memory pool with `memoryCost` size. Note that changing it also changes the resulting hash.
+
+The default value is **1**.
+
+`type`
+------
+The variant of the hash function. Argon2 has several variants with different aims:
+- `argon2d` is faster and highly resistant against GPU attacks, which is useful for cryptocurrency
+- `argon2i` is slower and resistant against tradeoff attacks, which is preferred for password hashing and key derivation
+- `argon2id` is a hybrid combination of the above, being resistant against GPU and tradeoff attacks
+
+The default is `argon2i`, and the types are available as properties of the module.
+
+```js
+> await argon2.hash('password', {type: argon2.argon2id})
+'$argon2id$v=19$m=4096,t=3,p=1$dSzY4kzLGcr/+/I0YvF5mQ$jzKftP3Px0+4X1oYvSLQv8OKkM728OZjPNdgRbIUr2s'
+```
+
+`raw`
+-----
+Controls whether the output is the digest (full hash with parameters) or the raw hash, prior to Base 64 encoding.
+
+The default value is **false**.
+
+```js
+> await argon2.hash('password', {raw: true})
+<Buffer ef f2 8b 54 79 0e f3 c1 03 35 c9 53 a7 82 27 34 02 6c 4b a7 24 e1 a0 84 db 5f 54 7c b3 43 e7 70>
+```
+
+`version`
+---------
+The Argon2 version to use. Currently available are versions 1.0 (`0x10`) and 1.3 (`0x13`). **You shouldn't change this, as the latest version is stronger**.
+
+The default value is **0x13** (19), for Argon2 1.3.
+
+`salt`
+------
+The [salt](https://en.wikipedia.org/wiki/Salt_(cryptography)) to protect the data against rainbow tables. **You shouldn't set your own salt.**
+
+The default value is unset, which generates a cryptographically safe random salt.
