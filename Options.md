@@ -23,6 +23,7 @@ The default value is **32**, which produces raw hashes of 32 bytes or digests of
 > await argon2.hash('password', {hashLength: 40})
 '$argon2i$v=19$m=4096,t=3,p=1$71SW0DoQwt6oBJza41+J5A$7mf4z59jvSsL3vl31B/ejqHTTNh6Xg9dW7waXzwV/DV05e6JTiuTlg'
 ```
+Mind how the second hash is longer.
 
 `timeCost`
 ----------
@@ -32,15 +33,15 @@ The default value is **3**.
 
 `memoryCost`
 ------------
-The amount of memory to be used by the hash function, in KB. Every thread will have a memory pool of this size. Note that large values for highly concurrent usage will cause starvation and thrashing if your system memory gets full.
+The amount of memory to be used by the hash function, in KiB. Each thread (see [parallelism](#parallelism)) will have a memory pool of this size. Note that large values for highly concurrent usage will cause starvation and thrashing if your system memory gets full.
 
-The default value is **4096**.
+The default value is **4096**, meaning a pool of 4 MiB per thread.
 
 `parallelism`
 -------------
 The amount of threads to compute the hash on. Each thread has a memory pool with `memoryCost` size. Note that changing it also changes the resulting hash.
 
-The default value is **1**.
+The default value is **1**, meaning a single thread is used.
 
 `type`
 ------
@@ -49,7 +50,7 @@ The variant of the hash function. Argon2 has several variants with different aim
 - `argon2i` is slower and resistant against tradeoff attacks, which is preferred for password hashing and key derivation
 - `argon2id` is a hybrid combination of the above, being resistant against GPU and tradeoff attacks
 
-The default is `argon2i`, and the types are available as properties of the module.
+The default is `argon2i`, and the types are available as attributes of the module.
 
 ```js
 > await argon2.hash('password', {type: argon2.argon2id})
