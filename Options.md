@@ -79,3 +79,20 @@ The default value is **0x13** (19), for Argon2 1.3.
 The [salt](https://en.wikipedia.org/wiki/Salt_(cryptography)) to protect the data against rainbow tables. **You shouldn't set your own salt.**
 
 The default value is unset, which generates a cryptographically safe random salt.
+
+`saltLength`
+------------
+The length (in bytes) of the cryptographically secure random salt to generate.
+
+The default value is **16**, as recommended for password hashing in the [argon2 specs](https://github.com/P-H-C/phc-winner-argon2/blob/master/argon2-specs.pdf).
+
+`associatedData`
+----------------
+An extra and optional **non-secret** binary value. The value will be included as B64 encoded in the parameters portion of the digest.
+
+The default value is unset.
+
+```js
+> await argon2.hash('password', {associatedData: Buffer.from('associated data')})
+'$argon2i$v=19$m=4096,t=3,p=1,data=YXNzb2NpYXRlZCBkYXRh$3bxuEoDAcj2SCRtaYbfRlg$lXodFk65Jmld5unb/2SPlNXSA4Xo4YqrWRJWJIgtVX4'
+```
