@@ -5,7 +5,7 @@ const hash = await argon2.hash(password, {
     type: argon2.argon2d,
     memoryCost: 2 ** 16,
     hashLength: 50,
-}
+});
 ```
 
 Here are the options you can supply and their meaning:
