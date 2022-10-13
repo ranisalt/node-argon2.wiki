@@ -35,13 +35,13 @@ The default value is **3**.
 ------------
 The amount of memory to be used by the hash function, in KiB. Each thread (see [parallelism](#parallelism)) will have a memory pool of this size. Note that large values for highly concurrent usage will cause starvation and thrashing if your system memory gets full.
 
-The default value is **4096**, meaning a pool of 4 MiB per thread.
+The default value is **65536**, meaning a pool of 64 MiB per thread.
 
 `parallelism`
 -------------
 The amount of threads to compute the hash on. Each thread has a memory pool with `memoryCost` size. Note that changing it also changes the resulting hash.
 
-The default value is **1**, meaning a single thread is used.
+The default value is **4**, meaning 4 threads are used.
 
 `type`
 ------
