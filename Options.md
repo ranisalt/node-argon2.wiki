@@ -59,7 +59,7 @@ The default is `argon2id`, and the types are available as attributes of the modu
 
 `raw`
 -----
-Controls whether the output is the digest (full hash with parameters) or the raw hash, prior to Base 64 encoding.
+Controls whether the output is the digest (full hash with parameters) or the raw hash, prior to Base 64 encoding. **If you set this option to true, you can not use `verify` to check the password.**
 
 The default value is **false**.
 
@@ -76,6 +76,8 @@ The default value is **0x13** (19), for Argon2 1.3.
 
 `salt`
 ------
+**Do NOT supply a custom salt unless you really know how it works and what it means.**
+
 The [salt](https://en.wikipedia.org/wiki/Salt_(cryptography)) to protect the data against rainbow tables. **You shouldn't set your own salt.** ([It's already stored in the hash](https://github.com/ranisalt/node-argon2/issues/76#issuecomment-291553840).)
 
 The default value is unset, which generates a cryptographically safe random salt.
