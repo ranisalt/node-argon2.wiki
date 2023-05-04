@@ -1,4 +1,6 @@
-When hashing, you can configure a lot of options by passing those as the second parameter of the `hash` function. For example, if you wish to use the Argon2d variant, with 2 ** 16 KB (64 MB) of memory and resulting in a 50 character hash, you would use:
+By default, `argon2.hash` will generate secure hashes according to the security recommendations by the team that develops Argon2.
+
+However, if you need, you can configure a lot of options by passing those as the second parameter of the `hash` function. For example, if you wish to use the Argon2d variant, with 2 ** 16 KB (64 MB) of memory and resulting in a 50 character hash, you would use:
 
 ```js
 const hash = await argon2.hash(password, {
@@ -56,6 +58,12 @@ The default is `argon2id`, and the types are available as attributes of the modu
 > await argon2.hash('password', {type: argon2.argon2id})
 '$argon2id$v=19$m=4096,t=3,p=1$dSzY4kzLGcr/+/I0YvF5mQ$jzKftP3Px0+4X1oYvSLQv8OKkM728OZjPNdgRbIUr2s'
 ```
+
+`secret`
+--------
+Also known as "pepper" in password hashing, additional data used in the hashing process that does not get included in the hash like the salt. It should be sufficiently random and unpredictable, and securely stored to prevent compromise.
+
+The default is unset.
 
 `raw`
 -----
