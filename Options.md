@@ -61,7 +61,12 @@ The default is `argon2id`, and the types are available as attributes of the modu
 
 `secret`
 --------
-Also known as "pepper" in password hashing, additional data used in the hashing process that does not get included in the hash like the salt. It should be sufficiently random and unpredictable, and securely stored to prevent compromise.
+Also known as "pepper" in password hashing, additional data used in the hashing process that does not get included in the hash like the salt. It should be sufficiently random and unpredictable, and securely stored to prevent compromise. The `secret` must be an instance of a `Buffer`:
+
+```js
+> await argon2.hash('password', {secret: Buffer.from('mysecret')})
+'$argon2id$v=19$m=65536,t=3,p=4$HqToZhtkAjxwqpiY4H1eDQ$GhyTvrSAB2bxQ8RkD8w9DLrHzyEa3pf0bu+Hm158fhY'
+```
 
 The default is unset.
 
