@@ -1,4 +1,4 @@
-By default, `argon2.hash` will generate secure hashes according to the security recommendations by the team that develops Argon2.
+By default, `argon2.hash` will generate secure hashes according to the security recommendations by the team that develops Argon2. For password hashing, there is no need to modify them.
 
 However, if you need, you can configure a lot of options by passing those as the second parameter of the `hash` function. For example, if you wish to use the Argon2d variant, with 2 ** 16 KB (64 MB) of memory and resulting in a 50 character hash, you would use:
 
@@ -70,6 +70,21 @@ Also known as "pepper" in password hashing, additional data used in the hashing 
 
 The default is unset.
 
+`associatedData`
+----------------
+An extra and optional **non-secret** binary value. The value will be included as B64 encoded in the parameters portion of the digest.
+
+The default value is unset.
+
+```js
+> await argon2.hash('password', {associatedData: Buffer.from('associated data')})
+'$argon2i$v=19$m=4096,t=3,p=1,data=YXNzb2NpYXRlZCBkYXRh$3bxuEoDAcj2SCRtaYbfRlg$lXodFk65Jmld5unb/2SPlNXSA4Xo4YqrWRJWJIgtVX4'
+```
+
+# Here be dragons!
+
+The options below are reserved for highly specific uses. You should **never** use them for password hashing, deviating from the defaults will reduce your security!
+
 `raw`
 -----
 Controls whether the output is the digest (full hash with parameters) or the raw hash, prior to Base 64 encoding. **If you set this option to true, you can not use `verify` to check the password.**
@@ -100,14 +115,3 @@ The default value is unset, which generates a cryptographically safe random salt
 The length (in bytes) of the cryptographically secure random salt to generate.
 
 The default value is **16**, as recommended for password hashing in the [argon2 specs](https://github.com/P-H-C/phc-winner-argon2/blob/master/argon2-specs.pdf).
-
-`associatedData`
-----------------
-An extra and optional **non-secret** binary value. The value will be included as B64 encoded in the parameters portion of the digest.
-
-The default value is unset.
-
-```js
-> await argon2.hash('password', {associatedData: Buffer.from('associated data')})
-'$argon2i$v=19$m=4096,t=3,p=1,data=YXNzb2NpYXRlZCBkYXRh$3bxuEoDAcj2SCRtaYbfRlg$lXodFk65Jmld5unb/2SPlNXSA4Xo4YqrWRJWJIgtVX4'
-```
