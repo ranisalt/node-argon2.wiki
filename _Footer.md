@@ -1,3 +1,3 @@
 can i create a footer?
 
->! ted was here
+>! ted and ben were here
