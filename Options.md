@@ -109,9 +109,3 @@ The default value is **0x13** (19), for Argon2 1.3.
 The [salt](https://en.wikipedia.org/wiki/Salt_(cryptography)) to protect the data against rainbow tables. **You shouldn't set your own salt.** ([It's already stored in the hash](https://github.com/ranisalt/node-argon2/issues/76#issuecomment-291553840).)
 
 The default value is unset, which generates a cryptographically safe random salt.
-
-`saltLength`
-------------
-The length (in bytes) of the cryptographically secure random salt to generate.
-
-The default value is **16**, as recommended for password hashing in the [argon2 specs](https://github.com/P-H-C/phc-winner-argon2/blob/master/argon2-specs.pdf).
